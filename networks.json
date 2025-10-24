@@ -1,0 +1,8 @@
+{
+  "sepolia": {
+    "StudentManagement": {
+      "address": "0x0F9BeEB5254d845Ab0AeBA64ffdA28F21450e308",
+      "startBlock": 9476467
+    }
+  }
+}
