@@ -32,7 +32,7 @@
         "type": "address"
       },
       {
-        "indexed": true,
+        "indexed": false,
         "internalType": "string",
         "name": "name",
         "type": "string"
@@ -57,13 +57,13 @@
         "type": "address"
       },
       {
-        "indexed": true,
+        "indexed": false,
         "internalType": "string",
         "name": "name",
         "type": "string"
       },
       {
-        "indexed": true,
+        "indexed": false,
         "internalType": "uint8",
         "name": "course",
         "type": "uint8"
@@ -88,13 +88,13 @@
         "type": "address"
       },
       {
-        "indexed": true,
+        "indexed": false,
         "internalType": "string",
         "name": "name",
         "type": "string"
       },
       {
-        "indexed": true,
+        "indexed": false,
         "internalType": "uint8",
         "name": "course",
         "type": "uint8"
@@ -159,7 +159,7 @@
           }
         ],
         "internalType": "struct StudentManagement.Student",
-        "name": "_student",
+        "name": "",
         "type": "tuple"
       }
     ],

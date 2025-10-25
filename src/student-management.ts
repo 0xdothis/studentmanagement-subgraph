@@ -1,57 +1,41 @@
 import {
-  AlreadyRegistered as AlreadyRegisteredEvent,
   RegisterStudent as RegisterStudentEvent,
-  StudentStatus as StudentStatusEvent
-} from "../generated/StudentManagement/StudentManagement"
-import {
-  AlreadyRegistered,
-  RegisterStudent,
-  StudentStatus
-} from "../generated/schema"
+  StudentStatus as StudentStatusEvent,
+  StudentManagement as StudentManagementContract,
+} from "../generated/StudentManagement/StudentManagement";
 
-export function handleAlreadyRegistered(event: AlreadyRegisteredEvent): void {
-  let entity = new AlreadyRegistered(
-    event.transaction.hash.concatI32(event.logIndex.toI32())
-  )
-  entity.internal_id = event.params.id
-  entity.name = event.params.name
-  entity.status = event.params.status
+import { Student } from "../generated/schema";
 
-  entity.blockNumber = event.block.number
-  entity.blockTimestamp = event.block.timestamp
-  entity.transactionHash = event.transaction.hash
+function mapCourses(value: i32): string {
+  const Courses = [
+    "MATHEMATIC",
+    "STATISTIC",
+    "COMPUTER_SCIENCE",
+    "CYBER_SECURITY",
+    "MEDICINE",
+  ];
 
-  entity.save()
+  return Courses[value];
+}
+
+function mapStatus(value: i32): string {
+  const Status = ["ACTIVE", "SUSPENDED", "RUSTICATED"];
+
+  return Status[value];
 }
 
 export function handleRegisterStudent(event: RegisterStudentEvent): void {
-  let entity = new RegisterStudent(
-    event.transaction.hash.concatI32(event.logIndex.toI32())
-  )
-  entity.internal_id = event.params.id
-  entity.name = event.params.name
-  entity.course = event.params.course
-  entity.status = event.params.status
+  let student = Student.load(event.params.id.toHexString());
 
-  entity.blockNumber = event.block.number
-  entity.blockTimestamp = event.block.timestamp
-  entity.transactionHash = event.transaction.hash
+  if (!student) {
+    student = new Student(event.params.id.toHexString());
+  }
 
-  entity.save()
+  student.id = event.params.id.toHexString();
+  student.name = event.params.name;
+  student.course = mapCourses(event.params.course);
+  student.status = mapStatus(event.params.status);
+  student.save();
 }
 
-export function handleStudentStatus(event: StudentStatusEvent): void {
-  let entity = new StudentStatus(
-    event.transaction.hash.concatI32(event.logIndex.toI32())
-  )
-  entity.internal_id = event.params.id
-  entity.name = event.params.name
-  entity.course = event.params.course
-  entity.status = event.params.status
-
-  entity.blockNumber = event.block.number
-  entity.blockTimestamp = event.block.timestamp
-  entity.transactionHash = event.transaction.hash
-
-  entity.save()
-}
+export function handleStudentStatus(event: StudentStatusEvent): void {}

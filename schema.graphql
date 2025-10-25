@@ -1,31 +1,22 @@
-type AlreadyRegistered @entity(immutable: true) {
-  id: Bytes!
-  internal_id: Bytes! # address
-  name: String! # string
-  status: Int! # uint8
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+enum Courses {
+  MATHEMATIC
+  STATISTIC
+  COMPUTER_SCIENCE
+  CYBER_SECURITY
+  MEDICINE
 }
 
-type RegisterStudent @entity(immutable: true) {
-  id: Bytes!
-  internal_id: Bytes! # address
-  name: String! # string
-  course: Int! # uint8
-  status: Int! # uint8
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+enum Status {
+  ACTIVE
+  SUSPENDED
+  RUSTICATED
 }
 
-type StudentStatus @entity(immutable: true) {
-  id: Bytes!
-  internal_id: Bytes! # address
-  name: String! # string
-  course: Int! # uint8
-  status: Int! # uint8
-  blockNumber: BigInt!
-  blockTimestamp: BigInt!
-  transactionHash: Bytes!
+
+type Student @entity(immutable: false) {
+  id: ID!
+  name: String!
+  course: Courses!
+  status: Status!
 }
+

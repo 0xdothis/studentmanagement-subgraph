@@ -8,25 +8,21 @@ dataSources:
     name: StudentManagement
     network: sepolia
     source:
-      address: "0x0F9BeEB5254d845Ab0AeBA64ffdA28F21450e308"
+      address: "0x678907b3A09949B2F0A337dc1FE372a864C650F7"
       abi: StudentManagement
-      startBlock: 9476467
+      startBlock: 9490061
     mapping:
       kind: ethereum/events
       apiVersion: 0.0.9
       language: wasm/assemblyscript
       entities:
-        - AlreadyRegistered
-        - RegisterStudent
-        - StudentStatus
+        - Student
       abis:
         - name: StudentManagement
           file: ./abis/StudentManagement.json
       eventHandlers:
-        - event: AlreadyRegistered(indexed address,indexed string,uint8)
-          handler: handleAlreadyRegistered
-        - event: RegisterStudent(indexed address,indexed string,indexed uint8,uint8)
+        - event: RegisterStudent(indexed address,string,uint8,uint8)
           handler: handleRegisterStudent
-        - event: StudentStatus(indexed address,indexed string,indexed uint8,uint8)
+        - event: StudentStatus(indexed address,string,uint8,uint8)
           handler: handleStudentStatus
       file: ./src/student-management.ts
