@@ -39,7 +39,7 @@
       },
       {
         "indexed": false,
-        "internalType": "uint8",
+        "internalType": "enum StudentManagement.Status",
         "name": "status",
         "type": "uint8"
       }
@@ -64,13 +64,13 @@
       },
       {
         "indexed": false,
-        "internalType": "uint8",
+        "internalType": "enum StudentManagement.Courses",
         "name": "course",
         "type": "uint8"
       },
       {
         "indexed": false,
-        "internalType": "uint8",
+        "internalType": "enum StudentManagement.Status",
         "name": "status",
         "type": "uint8"
       }
@@ -95,13 +95,13 @@
       },
       {
         "indexed": false,
-        "internalType": "uint8",
+        "internalType": "enum StudentManagement.Courses",
         "name": "course",
         "type": "uint8"
       },
       {
         "indexed": false,
-        "internalType": "uint8",
+        "internalType": "enum StudentManagement.Status",
         "name": "status",
         "type": "uint8"
       }
@@ -111,92 +111,9 @@
   },
   {
     "inputs": [
-      { "internalType": "address", "name": "_id", "type": "address" },
-      { "internalType": "string", "name": "_name", "type": "string" },
-      { "internalType": "uint8", "name": "_age", "type": "uint8" },
-      {
-        "internalType": "enum StudentManagement.Courses",
-        "name": "_course",
-        "type": "uint8"
-      },
-      { "internalType": "string[3]", "name": "_hobbies", "type": "string[3]" }
+      { "internalType": "uint256", "name": "_index", "type": "uint256" }
     ],
-    "name": "register",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "address", "name": "_id", "type": "address" },
-      {
-        "internalType": "enum StudentManagement.Courses",
-        "name": "_course",
-        "type": "uint8"
-      }
-    ],
-    "name": "rusticate",
-    "outputs": [
-      {
-        "components": [
-          { "internalType": "address", "name": "id", "type": "address" },
-          { "internalType": "string", "name": "name", "type": "string" },
-          { "internalType": "uint8", "name": "age", "type": "uint8" },
-          {
-            "internalType": "enum StudentManagement.Courses",
-            "name": "course",
-            "type": "uint8"
-          },
-          {
-            "internalType": "enum StudentManagement.Status",
-            "name": "status",
-            "type": "uint8"
-          },
-          {
-            "internalType": "string[3]",
-            "name": "hobbies",
-            "type": "string[3]"
-          }
-        ],
-        "internalType": "struct StudentManagement.Student",
-        "name": "",
-        "type": "tuple"
-      }
-    ],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
-    "name": "students",
-    "outputs": [
-      { "internalType": "address", "name": "id", "type": "address" },
-      { "internalType": "string", "name": "name", "type": "string" },
-      { "internalType": "uint8", "name": "age", "type": "uint8" },
-      {
-        "internalType": "enum StudentManagement.Courses",
-        "name": "course",
-        "type": "uint8"
-      },
-      {
-        "internalType": "enum StudentManagement.Status",
-        "name": "status",
-        "type": "uint8"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [
-      { "internalType": "address", "name": "_id", "type": "address" },
-      {
-        "internalType": "enum StudentManagement.Courses",
-        "name": "_course",
-        "type": "uint8"
-      }
-    ],
-    "name": "suspend",
+    "name": "getStudent",
     "outputs": [
       {
         "components": [
@@ -224,6 +141,105 @@
         "type": "tuple"
       }
     ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getStudentCount",
+    "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "getStudents",
+    "outputs": [
+      {
+        "components": [
+          { "internalType": "address", "name": "id", "type": "address" },
+          { "internalType": "string", "name": "name", "type": "string" },
+          { "internalType": "uint8", "name": "age", "type": "uint8" },
+          {
+            "internalType": "enum StudentManagement.Courses",
+            "name": "course",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum StudentManagement.Status",
+            "name": "status",
+            "type": "uint8"
+          },
+          {
+            "internalType": "string[3]",
+            "name": "hobbies",
+            "type": "string[3]"
+          }
+        ],
+        "internalType": "struct StudentManagement.Student[]",
+        "name": "_students",
+        "type": "tuple[]"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      { "internalType": "address", "name": "_id", "type": "address" },
+      { "internalType": "string", "name": "_name", "type": "string" },
+      { "internalType": "uint8", "name": "_age", "type": "uint8" },
+      {
+        "internalType": "enum StudentManagement.Courses",
+        "name": "_course",
+        "type": "uint8"
+      },
+      { "internalType": "string[3]", "name": "_hobbies", "type": "string[3]" }
+    ],
+    "name": "register",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "address", "name": "_id", "type": "address" }],
+    "name": "rusticate",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "enum StudentManagement.Courses",
+        "name": "",
+        "type": "uint8"
+      },
+      { "internalType": "uint256", "name": "", "type": "uint256" }
+    ],
+    "name": "student",
+    "outputs": [
+      { "internalType": "address", "name": "id", "type": "address" },
+      { "internalType": "string", "name": "name", "type": "string" },
+      { "internalType": "uint8", "name": "age", "type": "uint8" },
+      {
+        "internalType": "enum StudentManagement.Courses",
+        "name": "course",
+        "type": "uint8"
+      },
+      {
+        "internalType": "enum StudentManagement.Status",
+        "name": "status",
+        "type": "uint8"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [{ "internalType": "address", "name": "_id", "type": "address" }],
+    "name": "suspend",
+    "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
   }

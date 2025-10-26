@@ -1,6 +1,8 @@
+import { BigInt } from "@graphprotocol/graph-ts";
 import {
   RegisterStudent as RegisterStudentEvent,
   StudentStatus as StudentStatusEvent,
+  AlreadyRegistered as AlreadyRegisteredEvent,
   StudentManagement as StudentManagementContract,
 } from "../generated/StudentManagement/StudentManagement";
 
@@ -38,4 +40,21 @@ export function handleRegisterStudent(event: RegisterStudentEvent): void {
   student.save();
 }
 
-export function handleStudentStatus(event: StudentStatusEvent): void {}
+export function handleStudentStatus(event: StudentStatusEvent): void {
+  let student = Student.load(event.params.id.toHexString());
+  if (student) {
+    student.status = mapStatus(event.params.status);
+
+    student.save();
+  }
+}
+
+export function handleAlreadyRegistered(event: AlreadyRegisteredEvent): void {
+  let student = Student.load(event.params.id.toHexString());
+
+  if (student) {
+    student.status = mapStatus(event.params.status);
+
+    student.save();
+  }
+}
